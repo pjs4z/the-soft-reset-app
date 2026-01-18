@@ -1,0 +1,45 @@
+type User @table {
+  displayName: String!
+  email: String!
+  createdAt: Timestamp!
+  startupName: String!
+  industry: String!
+  photoUrl: String
+  bio: String
+  linkedinUrl: String
+  areasOfInterest: [String]
+  areasOfExpertise: [String]
+}
+
+type Post @table {
+  content: String!
+  createdAt: Timestamp!
+  imageUrl: String
+  author: User
+  group: Group
+  parentPost: Post
+}
+
+type Group @table {
+  name: String!
+  description: String!
+  createdAt: Timestamp!
+  isPrivate: Boolean!
+  iconUrl: String
+  creator: User
+}
+
+type Membership @table(key: ["user", "group"]) {
+  joinedAt: Timestamp!
+  role: String!
+  user: User!
+  group: Group!
+}
+
+type MentorRequest @table {
+  createdAt: Timestamp!
+  status: String!
+  message: String
+  requester: User
+  mentor: User
+}
